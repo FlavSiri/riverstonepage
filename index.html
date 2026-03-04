@@ -1,0 +1,671 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostal Casa Riverstone</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+        <!-- PAGINA HECHA POR FLAVIO CESAR SIRIA FLAV.SIRIA42V2@GMAIL.COM -->
+
+    <link rel="icon" type="image/png"
+        href="https://64.media.tumblr.com/a4f8d142abdc7d5feb162457b5e7d254/71f660efdbcafcef-03/s1280x1920/e90d03fabd907d62c0415f3e9f164a1c21402da2.png">
+
+
+
+    <style>
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Playfair Display', serif;
+            background-color: #1a1a1a;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            scrollbar-width: none;
+
+            -ms-overflow-style: none;
+        }
+
+        body::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            background-image: url('https://i.ibb.co/VW3v5BNj/Whats-App-Image-2026-03-04-at-11-44-03-AM.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom,
+                    rgba(0, 0, 0, 0.3) 0%,
+                    rgba(0, 0, 0, 0.6) 100%);
+            z-index: 1;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            opacity: 0;
+            animation: fadeIn 2s ease-out forwards;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 5.5rem;
+            font-weight: 400;
+            letter-spacing: 0.15em;
+            margin: 0;
+            text-transform: uppercase;
+            text-shadow: 2px 4px 15px rgba(0, 0, 0, 0.7);
+        }
+
+        .separator {
+            width: 80px;
+            height: 2px;
+            background-color: #d4af37;
+            margin: 20px auto;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .social-icons {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            opacity: 0;
+            animation: fadeIn 2s ease-out 0.5s forwards;
+        }
+
+        .social-icons a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: #ffffff;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            background-color: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(5px);
+        }
+
+        .social-icons a:hover {
+            border-color: #d4af37;
+            color: #d4af37;
+            background-color: rgba(0, 0, 0, 0.5);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        @media (max-width: 900px) {
+            h1 {
+                font-size: 3.5rem;
+                letter-spacing: 0.1em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.5rem;
+                letter-spacing: 0.05em;
+            }
+
+            .separator {
+                width: 50px;
+                margin: 15px auto;
+            }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+            z-index: 3;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .scroll-indicator:hover {
+            color: #d4af37;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0) translateX(-50%);
+            }
+
+            40% {
+                transform: translateY(-20px) translateX(-50%);
+            }
+
+            60% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+        }
+
+        .accounts-section {
+            padding: 100px 20px;
+            background: linear-gradient(to bottom, #1a1a1a 0%, #0d0d0d 100%);
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-title {
+            color: #ffffff;
+            font-size: 3rem;
+            font-weight: 400;
+            margin-bottom: 5px;
+            letter-spacing: 0.1em;
+        }
+
+        .section-subtitle {
+            color: #a0a0a0;
+            font-family: sans-serif;
+            font-size: 1rem;
+            margin-bottom: 60px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .accounts-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .account-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 50px 30px;
+            width: 280px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .account-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .account-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.08), transparent);
+            transform: skewX(-25deg);
+            transition: all 0.75s ease;
+        }
+
+        .account-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: #d4af37;
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.15);
+        }
+
+        .account-card:hover::before {
+            left: 150%;
+        }
+
+        .bank-logo {
+            font-size: 2.5rem;
+            color: #d4af37;
+            margin-bottom: 20px;
+        }
+
+        .bank-name {
+            color: #ffffff;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .currency {
+            color: #a0a0a0;
+            font-size: 0.9rem;
+            font-family: sans-serif;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+            height: 1.2rem;
+        }
+
+        .account-number {
+            color: #d4af37;
+            font-size: 1.6rem;
+            font-family: monospace;
+            letter-spacing: 2px;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 10px 15px;
+            border-radius: 8px;
+            display: inline-block;
+            transition: color 0.3s;
+        }
+
+        .account-card:hover .account-number {
+            color: #ffffff;
+        }
+
+        .copy-tooltip {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: #d4af37;
+            color: #1a1a1a;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-family: sans-serif;
+            font-size: 0.85rem;
+            font-weight: bold;
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            letter-spacing: 1px;
+        }
+
+        .account-card.copied .copy-tooltip {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .swipe-text {
+            position: absolute;
+            bottom: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            font-family: sans-serif;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: fadeInOut 3s infinite;
+            z-index: 3;
+            text-decoration: none;
+            cursor: pointer;
+            transition: opacity 0.5s ease;
+        }
+
+        @keyframes fadeInOut {
+
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 35px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            animation: pulse-wa 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #1ebe57;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+            color: #FFF;
+        }
+
+        @keyframes pulse-wa {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        .fade-out-on-scroll {
+            opacity: 0 !important;
+            pointer-events: none;
+        }
+
+        .no-scroll {
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        @media (max-width: 900px) {
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .accounts-section {
+                padding: 60px 20px;
+            }
+
+            .whatsapp-float {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 30px;
+            }
+        }
+
+        .loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #1a1a1a;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .loader-wrapper.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-title {
+            color: #ffffff;
+            font-size: 3.5rem;
+            font-weight: 400;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            text-shadow: 2px 4px 15px rgba(0, 0, 0, 0.7);
+            margin-bottom: 20px;
+            animation: pulse-text 2s infinite ease-in-out;
+            text-align: center;
+        }
+
+        @media (max-width: 900px) {
+            .loader-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        .loader-line-container {
+            width: 120px;
+            height: 2px;
+            background-color: rgba(212, 175, 55, 0.2);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .loader-line {
+            width: 50%;
+            height: 100%;
+            background-color: #d4af37;
+            position: absolute;
+            left: -50%;
+            animation: slide-line 1.5s infinite ease-in-out;
+        }
+
+        @keyframes pulse-text {
+
+            0%,
+            100% {
+                opacity: 0.7;
+                transform: scale(0.98);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.02);
+            }
+        }
+
+        @keyframes slide-line {
+            0% {
+                left: -50%;
+            }
+
+            100% {
+                left: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body class="no-scroll">
+
+    <div class="loader-wrapper" id="loader">
+        <div class="loader-line-container">
+            <div class="loader-line"></div>
+        </div>
+    </div>
+
+    <section class="hero-section">
+        <div class="content">
+            <h1>Hostal Casa Riverstone</h1>
+            <div class="separator"></div>
+
+            <div class="social-icons">
+                <a href="https://www.facebook.com/casariverss" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://instagram.com/casa.riverstone" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://tiktok.com/@casa.riverstone.l" target="_blank" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+        </div>
+
+        <a href="#cuentas" class="swipe-text" id="swipeIndicator">Desliza para reservar</a>
+
+        <a href="#cuentas" class="scroll-indicator" id="arrowIndicator" aria-label="Desplazarse a Cuentas">
+            <i class="fa-solid fa-chevron-down"></i>
+        </a>
+    </section>
+
+    <a href="https://wa.me/50558662261" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <section id="cuentas" class="accounts-section">
+        <h2 class="section-title">Cuentas Bancarias</h2>
+        <div class="separator"></div>
+        <p class="section-subtitle">
+            Para asegurar su reservación, <b>por favor depositar</b> el 20% del total de su reserva.<br><br>
+            Toque la cuenta para copiar el número <br>
+            A nombre de <b>Isabel Cristina Centeno</b>
+        </p>
+
+        <div class="accounts-container">
+            <div class="account-card" onclick="copyToClipboard('117297652', this)">
+                <div class="bank-logo"><i class="fa-solid fa-building-columns"></i></div>
+                <div class="bank-name">LAFISE</div>
+                <div class="currency">CUENTA EN DÓLARES</div>
+                <div class="account-number">117297652</div>
+                <div class="copy-tooltip">¡COPIADO!</div>
+            </div>
+
+            <div class="account-card" onclick="copyToClipboard('137031793', this)">
+                <div class="bank-logo"><i class="fa-solid fa-building-columns"></i></div>
+                <div class="bank-name">LAFISE</div>
+                <div class="currency">CUENTA EN CÓRDOBAS</div>
+                <div class="account-number">137031793</div>
+                <div class="copy-tooltip">¡COPIADO!</div>
+            </div>
+
+            <div class="account-card" onclick="copyToClipboard('369151139', this)">
+                <div class="bank-logo"><i class="fa-solid fa-piggy-bank"></i></div>
+                <div class="bank-name">BAC</div>
+                <div class="currency">CUENTA EN CÓRDOBAS</div>
+                <div class="account-number">369151139</div>
+                <div class="copy-tooltip">¡COPIADO!</div>
+            </div>
+
+            <div class="account-card" onclick="copyToClipboard('82211900', this)">
+                <div class="bank-logo"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                <div class="bank-name">BILLETERA MÓVIL</div>
+                <div class="currency">NÚMERO ASOCIADO</div>
+                <div class="account-number">82211900</div>
+                <div class="copy-tooltip">¡COPIADO!</div>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer-end" style="height: 1px;"></div>
+
+    <script>
+        function copyToClipboard(text, element) {
+            navigator.clipboard.writeText(text).then(() => {
+                element.classList.add('copied');
+
+                setTimeout(() => {
+                    element.classList.remove('copied');
+                }, 2500);
+            }).catch(err => {
+                console.error("No se pudo copiar el texto: ", err);
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+                        }, index * 200);
+
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const cards = document.querySelectorAll('.account-card');
+            cards.forEach(card => {
+                observer.observe(card);
+            });
+
+            const sectionObserverOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.3
+            };
+
+            const swipeIndicator = document.getElementById('swipeIndicator');
+            const arrowIndicator = document.getElementById('arrowIndicator');
+            const accountsSection = document.getElementById('cuentas');
+
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        swipeIndicator.classList.add('fade-out-on-scroll');
+                        arrowIndicator.classList.add('fade-out-on-scroll');
+                    } else if (entry.boundingClientRect.top > 0) {
+                        swipeIndicator.classList.remove('fade-out-on-scroll');
+                        arrowIndicator.classList.remove('fade-out-on-scroll');
+                    }
+                });
+            }, sectionObserverOptions);
+
+            sectionObserver.observe(accountsSection);
+        });
+
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+
+            setTimeout(() => {
+                loader.classList.add('hidden');
+                document.body.classList.remove('no-scroll');
+            }, 1000);
+        });
+    </script>
+
+</body>
+
+</html>
